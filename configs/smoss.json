@@ -1,0 +1,35 @@
+{
+  "model": {
+    "method": "ecst_minimal",
+    "event_condition_mode": "gt_text",
+    "num_spatial_tokens_per_event": 4,
+    "max_events": 1,
+    "use_event_semantic_token": false,
+    "use_presence_token": false,
+    "use_pair_token": false,
+    "train_spatial_encoder": false,
+    "train_spatial_readout": false,
+    "enable_time_marker": true
+  },
+  "optimization": {
+    "batch_size": 4,
+    "grad_accum_steps": 1,
+    "max_steps": 43289,
+    "eval_every": 2000,
+    "save_every": 2000,
+    "max_eval_samples": 4792,
+    "learning_rate_lora": "1e-4",
+    "learning_rate_event_spatial_adapter": "1e-4",
+    "max_grad_norm": 1.0,
+    "dtype": "bf16",
+    "gradient_checkpointing": false
+  },
+  "loss": {
+    "lambda_qa": 1.0,
+    "lambda_coord": 0.0
+  },
+  "choice_randomization": {
+    "train_enabled": false,
+    "seed": 20260625
+  }
+}

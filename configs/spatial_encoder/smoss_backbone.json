@@ -1,0 +1,104 @@
+{
+  "model": {
+    "center": false,
+    "clap": {
+      "frozen": true,
+      "normalize_text": true,
+      "pretrained_name": "laion/clap-htsat-unfused"
+    },
+    "condition_variant": "simple_summary",
+    "fmax": 14000,
+    "fmin": 50,
+    "frontend": "spatial_cue",
+    "frontend_eps": 1e-8,
+    "frontend_use_db_for_mel": false,
+    "gate_enabled": false,
+    "gate_floor": 0,
+    "gate_loss_weight": 0,
+    "gate_type": "framewise_scalar",
+    "hop_length": 640,
+    "ild_clip_value": 20,
+    "in_channels": 5,
+    "initialization_mode": "scratch",
+    "n_fft": 2048,
+    "n_mels": 128,
+    "null_condition_mode": "learned_null",
+    "num_events": 278,
+    "reader_access_equation": "none",
+    "reader_equation": "Q = M",
+    "reader_type": "none",
+    "size": "small",
+    "temporal_down": {
+      "dropout": 0.1,
+      "kernel_size": 5,
+      "padding": 2,
+      "stride": 5
+    },
+    "text_condition_dim": 512,
+    "use_text_condition": true,
+    "win_length": 1280
+  },
+  "condition_modules": {
+    "condition_in_reader_query": false,
+    "use_film": false,
+    "use_film_fusion": false,
+    "use_gate": false,
+    "use_global_summary": false,
+    "use_reader": false
+  },
+  "condition_module": {
+    "condition_in_reader_query": false,
+    "gate_loss_weight": 0,
+    "use_film": false,
+    "use_film_fusion": false,
+    "use_gate": false,
+    "use_global_summary": false,
+    "use_reader": false,
+    "use_text_gate": false
+  },
+  "conditioning_structure": {
+    "adapter_bottleneck_ratio": 0.25,
+    "adapter_min_bottleneck": 32,
+    "adapter_residual_init": 0.001,
+    "conformer_adapter_blocks": [],
+    "conformer_adapter_bottleneck": null,
+    "conformer_conditioning": false,
+    "expected_conformer_blocks": 4,
+    "mixture_aware": true,
+    "mixture_pooling": "mean",
+    "resnet_adapter_bottlenecks": {},
+    "resnet_adapter_stages": [
+      3,
+      4
+    ],
+    "type": "mixture_aware_film",
+    "use_condition_summary": false,
+    "use_query_mixture_product": true,
+    "normalize_mixture_summary": true
+  },
+  "condition_encoder_variant": "simple_summary",
+  "data": {
+    "bins": {
+      "azimuth": {
+        "max_deg": 180,
+        "min_deg": -180,
+        "num_bins": 360
+      },
+      "distance": {
+        "max_m": 10,
+        "min_m": 0.5,
+        "num_bins": 21
+      },
+      "elevation": {
+        "max_deg": 90,
+        "min_deg": -90,
+        "num_bins": 180
+      }
+    },
+    "sample_rate": 32000,
+    "segment_seconds": 10,
+    "render": {
+      "label_fps": 10
+    }
+  }
+}

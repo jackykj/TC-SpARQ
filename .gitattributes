@@ -1,0 +1,2 @@
+# Unified-diff context is byte-sensitive, including lines containing a single space.
+*.patch -text -whitespace
